@@ -58,9 +58,9 @@ flowchart TD
 
 | Zat Gizi Minuman | Level A (Dark Green) | Level B (Light Green) | Level C (Yellow) | Level D (Red) | Satuan Acuan |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gula Cair** | $\le 0.5$ | $> 0.5 - \le 6.0$ | $> 6.0 - \le 12.5$ | $> 12.5$ | $\text{g} / 100\text{ ml}$ |
-| **Natrium** | $\le 5.0$ | $> 5.0 - \le 120.0$ | $> 120.0 - \le 500.0$ | $> 500.0$ | $\text{mg} / 100\text{ ml}$ |
-| **Lemak Total**| $\le 0.5$ | $> 0.5 - \le 3.0$ | $> 3.0 - \le 17.0$ | $> 17.0$ | $\text{g} / 100\text{ ml}$ |
+| **Gula Cair** | ≤ 0,5 | > 0,5–≤ 6,0 | > 6,0–≤ 12,5 | > 12,5 | g/100 ml |
+| **Natrium** | ≤ 5,0 | > 5,0–≤ 120,0 | > 120,0–≤ 500,0 | > 500,0 | mg/100 ml |
+| **Lemak Total** | ≤ 0,5 | > 0,5–≤ 3,0 | > 3,0–≤ 17,0 | > 17,0 | g/100 ml |
 
 ### Interpretasi Nutri-Grade Minuman:
 - **Grade A (Dark Green)**: Minuman sangat sehat, bebas atau sangat rendah gula (contoh: air mineral, teh tawar, susu murni tanpa pemanis).

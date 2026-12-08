@@ -9,8 +9,10 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Alert,
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { parseLocalizedNumber } from '../services/nutritionCalculator';
 
 export default function VerificationModal({
   visible,
@@ -35,12 +37,35 @@ export default function VerificationModal({
   }, [initialData, visible]);
 
   const handleCalculate = () => {
+    const servingSizeMl = parseLocalizedNumber(servingSize);
+    const sugarValue = parseLocalizedNumber(sugar);
+    const sodiumValue = parseLocalizedNumber(sodium);
+    const fatValue = parseLocalizedNumber(fat);
+
+    if (
+      servingSizeMl === null ||
+      sugarValue === null ||
+      sodiumValue === null ||
+      fatValue === null
+    ) {
+      Alert.alert(
+        'Periksa Nilai Gizi',
+        'Isi takaran saji, gula, natrium, dan lemak dengan angka nol atau lebih. Desimal boleh menggunakan koma atau titik.'
+      );
+      return;
+    }
+
+    if (servingSizeMl === 0) {
+      Alert.alert('Takaran Saji Tidak Valid', 'Takaran saji harus lebih besar dari 0 ml.');
+      return;
+    }
+
     onConfirmCalculation({
       productName: productName.trim() || 'Produk Minuman Kemasan',
-      servingSize: parseFloat(servingSize) || 100,
-      sugar: parseFloat(sugar) || 0,
-      sodium: parseFloat(sodium) || 0,
-      fat: parseFloat(fat) || 0,
+      servingSize: servingSizeMl,
+      sugar: sugarValue,
+      sodium: sodiumValue,
+      fat: fatValue,
     });
   };
 

@@ -31,6 +31,58 @@ export const NUTRI_COLORS = {
   },
 };
 
+export const NUTRI_THRESHOLDS = {
+  sugar: { A: 0.5, B: 6.0, C: 12.5 },
+  sodium: { A: 5.0, B: 120.0, C: 500.0 },
+  fat: { A: 0.5, B: 3.0, C: 17.0 },
+};
+
+export function parseLocalizedNumber(value) {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  }
+
+  if (typeof value !== 'string') return null;
+
+  const input = value.trim().replace(/\s/g, '');
+  if (!input) return null;
+
+  let normalized = input;
+  if (input.includes(',')) {
+    const parts = input.split(',');
+    if (parts.length !== 2 || !parts[1]) return null;
+
+    const whole = parts[0];
+    if (whole.includes('.')) {
+      if (!/^\d{1,3}(?:\.\d{3})+$/.test(whole)) return null;
+      normalized = `${whole.replace(/\./g, '')}.${parts[1]}`;
+    } else {
+      normalized = `${whole || '0'}.${parts[1]}`;
+    }
+  }
+
+  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return null;
+
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function requireNonNegativeNumber(value, label) {
+  const parsed = parseLocalizedNumber(value);
+  if (parsed === null) {
+    throw new TypeError(`${label} harus berupa angka nol atau lebih.`);
+  }
+  return parsed;
+}
+
+function getLevel(value, thresholds, label) {
+  const amount = requireNonNegativeNumber(value, label);
+  if (amount <= thresholds.A) return 'A';
+  if (amount <= thresholds.B) return 'B';
+  if (amount <= thresholds.C) return 'C';
+  return 'D';
+}
+
 /**
  * 1. Evaluasi Level Gula Minuman (per 100 ml)
  * <= 0.5         => Level A
@@ -39,11 +91,7 @@ export const NUTRI_COLORS = {
  * > 12.5         => Level D
  */
 export function getSugarLevel(g) {
-  const val = parseFloat(g) || 0;
-  if (val <= 0.5) return 'A';
-  if (val <= 6.0) return 'B';
-  if (val <= 12.5) return 'C';
-  return 'D';
+  return getLevel(g, NUTRI_THRESHOLDS.sugar, 'Gula');
 }
 
 /**
@@ -54,11 +102,7 @@ export function getSugarLevel(g) {
  * > 500.0          => Level D
  */
 export function getSodiumLevel(mg) {
-  const val = parseFloat(mg) || 0;
-  if (val <= 5.0) return 'A';
-  if (val <= 120.0) return 'B';
-  if (val <= 500.0) return 'C';
-  return 'D';
+  return getLevel(mg, NUTRI_THRESHOLDS.sodium, 'Natrium');
 }
 
 /**
@@ -69,22 +113,22 @@ export function getSodiumLevel(mg) {
  * > 17.0         => Level D
  */
 export function getFatLevel(g) {
-  const val = parseFloat(g) || 0;
-  if (val <= 0.5) return 'A';
-  if (val <= 3.0) return 'B';
-  if (val <= 17.0) return 'C';
-  return 'D';
+  return getLevel(g, NUTRI_THRESHOLDS.fat, 'Lemak total');
 }
 
 /**
  * 4. Hitung Nutri-Level Akhir Minuman & Skor (0 - 100)
  */
 export function calculateNutriGrade({ sugar, sodium, fat, servingSize = 100, userProfile = null }) {
-  // Normalisasi ke per 100 ml jika takaran botol/kaleng berbeda
-  const ratio = servingSize > 0 ? 100 / servingSize : 1;
-  const sugarPer100 = (parseFloat(sugar) || 0) * (servingSize === 100 ? 1 : ratio);
-  const sodiumPer100 = (parseFloat(sodium) || 0) * (servingSize === 100 ? 1 : ratio);
-  const fatPer100 = (parseFloat(fat) || 0) * (servingSize === 100 ? 1 : ratio);
+  const servingSizeMl = requireNonNegativeNumber(servingSize, 'Takaran saji');
+  if (servingSizeMl === 0) {
+    throw new RangeError('Takaran saji harus lebih besar dari 0 ml.');
+  }
+
+  const ratio = 100 / servingSizeMl;
+  const sugarPer100 = requireNonNegativeNumber(sugar, 'Gula') * ratio;
+  const sodiumPer100 = requireNonNegativeNumber(sodium, 'Natrium') * ratio;
+  const fatPer100 = requireNonNegativeNumber(fat, 'Lemak total') * ratio;
 
   const sugarLvl = getSugarLevel(sugarPer100);
   const sodiumLvl = getSodiumLevel(sodiumPer100);

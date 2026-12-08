@@ -35,9 +35,9 @@ NutriSip membantu konsumen mendeteksi kandungan gula cair tersembunyi, natrium, 
 
 4. **Kalkulator Nutri-Grade & Skor Gizi Minuman (0–100)**:
    - Menggunakan ambang batas standar (per 100 ml minuman siap konsumsi):
-     - **Gula**: Level A ($\le 0.5$g), Level B ($>0.5 - 6$g), Level C ($>6 - 12.5$g), Level D ($>12.5$g).
-     - **Natrium**: Level A ($\le 5$mg), Level B ($>5 - 120$mg), Level C ($>120 - 500$mg), Level D ($>500$mg).
-     - **Lemak Total**: Level A ($\le 0.5$g), Level B ($>0.5 - 3$g), Level C ($>3 - 17$g), Level D ($>17$g).
+     - **Gula (g/100 ml)**: Level A (≤ 0,5), Level B (> 0,5–≤ 6,0), Level C (> 6,0–≤ 12,5), Level D (> 12,5).
+     - **Natrium (mg/100 ml)**: Level A (≤ 5,0), Level B (> 5,0–≤ 120,0), Level C (> 120,0–≤ 500,0), Level D (> 500,0).
+     - **Lemak total (g/100 ml)**: Level A (≤ 0,5), Level B (> 0,5–≤ 3,0), Level C (> 3,0–≤ 17,0), Level D (> 17,0).
    - Menghasilkan Grade A (Dark Green), Grade B (Light Green), Grade C (Yellow), Grade D (Red).
 
 5. **Basis Data Lokal (AsyncStorage - Offline First)**:
@@ -49,24 +49,20 @@ NutriSip membantu konsumen mendeteksi kandungan gula cair tersembunyi, natrium, 
 
 ## 🚀 Cara Menjalankan Aplikasi
 
-Pastikan berada di direktori `foodscan`:
-
-```bash
-cd "d:\kuliah els\Teknopreneur\foodscan"
-```
+Jalankan perintah dari direktori root proyek NutriSip.
 
 ### Opsi 1: Menjalankan di Smartphone Fisik (Android / iPhone) via Expo Go
 1. Install aplikasi **Expo Go** dari Google Play Store atau Apple App Store.
 2. Jalankan perintah di terminal:
    ```bash
-   npx expo start
+   bun expo start
    ```
 3. Scan QR Code yang muncul di terminal menggunakan Expo Go.
 4. Aplikasi **NutriSip** akan langsung terbuka dan berjalan secara native di HP!
 
 ### Opsi 2: Menjalankan di Web Browser
 ```bash
-npx expo start --web
+bun expo start --web
 ```
 
 ---

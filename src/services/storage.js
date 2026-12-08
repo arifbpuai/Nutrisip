@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { calculateNutriGrade } from './nutritionCalculator';
 
 const USER_PROFILE_KEY = '@nutrisip_user_profile';
 const SCAN_HISTORY_KEY = '@nutrisip_scan_history';
@@ -14,13 +15,6 @@ const INITIAL_BEVERAGE_HISTORY = [
     sugar: 0.3,
     sodium: 17.0,
     fat: 0.2,
-    sugarLevel: 'A',
-    sodiumLevel: 'B',
-    fatLevel: 'A',
-    overallGrade: 'A',
-    overallColor: '#166534',
-    score: 92,
-    statusText: 'Sangat Sehat & Aman untuk Minuman Harian'
   },
   {
     id: 'sample-2',
@@ -31,13 +25,6 @@ const INITIAL_BEVERAGE_HISTORY = [
     sugar: 3.0,
     sodium: 3.0,
     fat: 0.7,
-    sugarLevel: 'B',
-    sodiumLevel: 'A',
-    fatLevel: 'B',
-    overallGrade: 'A',
-    overallColor: '#166534',
-    score: 88,
-    statusText: 'Nutrisi Baik, Seimbang untuk Dikonsumsi'
   },
   {
     id: 'sample-3',
@@ -48,15 +35,29 @@ const INITIAL_BEVERAGE_HISTORY = [
     sugar: 8.0,
     sodium: 100.0,
     fat: 2.0,
-    sugarLevel: 'C',
-    sodiumLevel: 'B',
-    fatLevel: 'B',
-    overallGrade: 'B',
-    overallColor: '#22c55e',
-    score: 72,
-    statusText: 'Perhatikan Porsi: Kadar Gula Cair Cukup Tinggi'
   }
-];
+].map(item => {
+  const result = calculateNutriGrade({
+    sugar: item.sugar,
+    sodium: item.sodium,
+    fat: item.fat,
+    servingSize: 100,
+  });
+
+  return {
+    ...item,
+    sugar: result.sugar,
+    sodium: result.sodium,
+    fat: result.fat,
+    sugarLevel: result.sugarLevel,
+    sodiumLevel: result.sodiumLevel,
+    fatLevel: result.fatLevel,
+    overallGrade: result.overallGrade,
+    overallColor: result.colorInfo.hex,
+    score: result.score,
+    statusText: result.summary,
+  };
+});
 
 export const storageService = {
   // --- Profile Methods ---
@@ -99,7 +100,40 @@ export const storageService = {
         await AsyncStorage.setItem(SCAN_HISTORY_KEY, JSON.stringify(INITIAL_BEVERAGE_HISTORY));
         return INITIAL_BEVERAGE_HISTORY;
       }
-      return JSON.parse(data);
+
+      const history = JSON.parse(data);
+      if (!Array.isArray(history)) {
+        throw new TypeError('Scan history must be an array.');
+      }
+
+      const normalizedHistory = history.map(item => {
+        const result = calculateNutriGrade({
+          sugar: item.sugar,
+          sodium: item.sodium,
+          fat: item.fat,
+          servingSize: 100,
+        });
+
+        return {
+          ...item,
+          sugar: result.sugar,
+          sodium: result.sodium,
+          fat: result.fat,
+          sugarLevel: result.sugarLevel,
+          sodiumLevel: result.sodiumLevel,
+          fatLevel: result.fatLevel,
+          overallGrade: result.overallGrade,
+          overallColor: result.colorInfo.hex,
+          score: result.score,
+          statusText: result.summary,
+        };
+      });
+
+      if (JSON.stringify(normalizedHistory) !== JSON.stringify(history)) {
+        await AsyncStorage.setItem(SCAN_HISTORY_KEY, JSON.stringify(normalizedHistory));
+      }
+
+      return normalizedHistory;
     } catch (e) {
       console.error('Error fetching scan history:', e);
       return [];

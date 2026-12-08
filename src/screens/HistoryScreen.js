@@ -67,7 +67,9 @@ export default function HistoryScreen({ history, onHistoryUpdated }) {
             <Text style={styles.productName} numberOfLines={1}>
               {item.productName}
             </Text>
-            <Text style={styles.dateText}>{dateFormatted} • {item.servingSize || 100}ml</Text>
+            <Text style={styles.dateText}>
+              {dateFormatted} • Takaran saji {item.servingSize || 100} ml
+            </Text>
           </View>
 
           <View style={styles.scorePill}>
@@ -83,26 +85,26 @@ export default function HistoryScreen({ history, onHistoryUpdated }) {
           </TouchableOpacity>
         </View>
 
-        {/* 3 Nutrient values chips */}
+        <Text style={styles.nutrientBasis}>Kandungan per 100 ml</Text>
         <View style={styles.nutrientChips}>
           <View style={styles.chipItem}>
             <Text style={styles.chipLabel}>Gula:</Text>
             <Text style={[styles.chipVal, { color: NUTRI_COLORS[item.sugarLevel]?.hex || '#334155' }]}>
-              {item.sugar}g ({item.sugarLevel})
+              {Number(item.sugar).toLocaleString('id-ID', { maximumFractionDigits: 1 })} g ({item.sugarLevel})
             </Text>
           </View>
 
           <View style={styles.chipItem}>
             <Text style={styles.chipLabel}>Natrium:</Text>
             <Text style={[styles.chipVal, { color: NUTRI_COLORS[item.sodiumLevel]?.hex || '#334155' }]}>
-              {item.sodium}mg ({item.sodiumLevel})
+              {Number(item.sodium).toLocaleString('id-ID', { maximumFractionDigits: 1 })} mg ({item.sodiumLevel})
             </Text>
           </View>
 
           <View style={styles.chipItem}>
             <Text style={styles.chipLabel}>Lemak:</Text>
             <Text style={[styles.chipVal, { color: NUTRI_COLORS[item.fatLevel]?.hex || '#334155' }]}>
-              {item.fat}g ({item.fatLevel})
+              {Number(item.fat).toLocaleString('id-ID', { maximumFractionDigits: 1 })} g ({item.fatLevel})
             </Text>
           </View>
         </View>
@@ -291,6 +293,12 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 8,
     justifyContent: 'space-around',
+  },
+  nutrientBasis: {
+    fontSize: 10,
+    color: '#64748b',
+    marginBottom: 4,
+    textAlign: 'right',
   },
   chipItem: {
     flexDirection: 'row',

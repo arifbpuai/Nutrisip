@@ -124,7 +124,9 @@ export default function ResultModal({
                   <View style={[styles.indicatorDot, { backgroundColor: NUTRI_COLORS[sugarLevel].hex }]} />
                   <View>
                     <Text style={styles.nutrientTitle}>Gula Cair Total</Text>
-                    <Text style={styles.nutrientValue}>{sugar.toFixed(1)} g / 100ml</Text>
+                    <Text style={styles.nutrientValue}>
+                      {sugar.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} g / 100 ml
+                    </Text>
                   </View>
                 </View>
                 <View style={[styles.nutrientLevelBadge, { backgroundColor: NUTRI_COLORS[sugarLevel].bg }]}>
@@ -140,7 +142,9 @@ export default function ResultModal({
                   <View style={[styles.indicatorDot, { backgroundColor: NUTRI_COLORS[sodiumLevel].hex }]} />
                   <View>
                     <Text style={styles.nutrientTitle}>Natrium (Sodium)</Text>
-                    <Text style={styles.nutrientValue}>{sodium.toFixed(0)} mg / 100ml</Text>
+                    <Text style={styles.nutrientValue}>
+                      {sodium.toLocaleString('id-ID', { maximumFractionDigits: 1 })} mg / 100 ml
+                    </Text>
                   </View>
                 </View>
                 <View style={[styles.nutrientLevelBadge, { backgroundColor: NUTRI_COLORS[sodiumLevel].bg }]}>
@@ -156,7 +160,9 @@ export default function ResultModal({
                   <View style={[styles.indicatorDot, { backgroundColor: NUTRI_COLORS[fatLevel].hex }]} />
                   <View>
                     <Text style={styles.nutrientTitle}>Lemak Total</Text>
-                    <Text style={styles.nutrientValue}>{fat.toFixed(1)} g / 100ml</Text>
+                    <Text style={styles.nutrientValue}>
+                      {fat.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} g / 100 ml
+                    </Text>
                   </View>
                 </View>
                 <View style={[styles.nutrientLevelBadge, { backgroundColor: NUTRI_COLORS[fatLevel].bg }]}>
